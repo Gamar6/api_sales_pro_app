@@ -46,6 +46,12 @@ const navigation = [
         roles: ["admin", "superadmin"],
         icon: "M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z",
     },
+    {
+        name: "Weekly Visit Planner",
+        href: "/admin/weekly-visit-planner",
+        roles: ["admin", "superadmin"],
+        icon: "M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13H4V6a1 1 0 011-1zm2 10h3m-3 3h7",
+    },
 ];
 
 // Cek menu mana yang sedang aktif

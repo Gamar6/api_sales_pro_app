@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\VisitExceptionController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\Admin\VisitReportController;
+use App\Http\Controllers\Admin\WeeklyVisitPlannerController;
 use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -87,6 +88,18 @@ Route::middleware([
 
         Route::post('/users/{user}/reset-password', [UserManagementController::class, 'resetPassword'])
             ->name('users.reset-password');
+
+        Route::get('/weekly-visit-planner', [WeeklyVisitPlannerController::class, 'index'])
+            ->name('weekly-visit-planner.index');
+
+        Route::post('/weekly-visit-planner/upload', [WeeklyVisitPlannerController::class, 'upload'])
+            ->name('weekly-visit-planner.upload');
+
+        Route::patch('/weekly-visit-planner/items/{item}', [WeeklyVisitPlannerController::class, 'update'])
+            ->name('weekly-visit-planner.items.update');
+
+        Route::post('/weekly-visit-planner/{plan}/publish', [WeeklyVisitPlannerController::class, 'publish'])
+            ->name('weekly-visit-planner.publish');
     });
 
     Route::middleware([

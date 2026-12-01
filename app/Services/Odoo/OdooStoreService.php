@@ -1,6 +1,9 @@
 <?php
     namespace App\Services\Odoo;
 
+    use Illuminate\Support\Facades\Log;
+    use Illuminate\Validation\ValidationException;
+
 class OdooStoreService
 {
     public function __construct(protected OdooClient $client) {}
@@ -101,6 +104,33 @@ class OdooStoreService
         ];
 
         return $this->client->executeKw('res.partner', 'search_read', [$domain], $kwargs);
+    }
+
+    public function findPartnersByIds(array $partnerIds): array
+    {
+        $partnerIds = array_values(array_unique(array_filter(
+            array_map('intval', $partnerIds),
+            fn (int $id): bool => $id > 0
+        )));
+
+        if ($partnerIds === []) {
+            return [];
+        }
+
+        if (!$this->client->authenticate()) {
+            Log::warning('Odoo authentication failed during weekly planner validation.');
+
+            throw ValidationException::withMessages([
+                'odoo' => 'Tidak dapat memvalidasi pelanggan ke Odoo saat ini. Jadwal belum diubah.',
+            ]);
+        }
+
+        return $this->client->executeKw(
+            'res.partner',
+            'search_read',
+            [[['id', 'in', $partnerIds]]],
+            ['fields' => ['id', 'name']]
+        );
     }
 
     private function isPcsUnit(mixed $unitName): bool
