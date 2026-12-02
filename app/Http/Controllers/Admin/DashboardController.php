@@ -666,6 +666,7 @@ class DashboardController extends Controller
     ): Collection {
         $salesUsers = User::query()
             ->where('role', 'sales')
+            ->where('status', 'active')
             ->get();
 
         return $salesUsers
