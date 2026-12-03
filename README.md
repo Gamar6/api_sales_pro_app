@@ -708,8 +708,6 @@ GET /api/contact-persons
 
 `GET /api/contact-persons` is rate-limited to 60 requests per minute. `GET /api/stocks` and the protected declarations of `GET /api/retensi` are inside the Sanctum/active-user middleware group.
 
-> **Route configuration note:** `GET /api/retensi` is currently declared twice in `routes/api.php`: once inside the authenticated middleware group and again after that group. Because duplicate method/URI registrations can make the effective middleware surprising, verify the registered route with `php artisan route:list --path=api/retensi` and remove the duplicate declaration before relying on a specific access policy.
-
 ### Weekly Visit Planner API
 
 ```http
