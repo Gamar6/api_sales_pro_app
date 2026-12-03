@@ -108,8 +108,3 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         );
     });
 });
-
-Route::get(
-        '/retensi',
-        [RetentionController::class, 'getRetentionStores']
-    );
